@@ -24,6 +24,7 @@ const styles = StyleSheet.create({
     backgroundColor: "white",
     justifyContent: "center",
   },
+
   profileImage: {
     width: "90%",
     height: "90%",

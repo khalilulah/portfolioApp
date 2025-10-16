@@ -52,11 +52,7 @@ const Projects = () => {
         numColumns={2}
         columnWrapperStyle={styles.columnWrapper}
         renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.card}
-            activeOpacity={0.8}
-            onPress={() => openProject(item)}
-          >
+          <TouchableOpacity style={styles.card} activeOpacity={0.8}>
             <Image source={{ uri: item.cover }} style={styles.cardImage} />
             <View style={styles.cardBody}>
               <Text numberOfLines={1} style={styles.cardTitle}>
