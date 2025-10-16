@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     height: imageheight,
     borderRadius: imageBorderRadius,
     marginVertical: imageMargin,
-    marginTop: -40,
+
     backgroundColor: "white",
     justifyContent: "center",
   },
@@ -32,22 +32,21 @@ const styles = StyleSheet.create({
     borderRadius: imageBorderRadius,
   },
 
-  section: { paddingTop: 18 },
+  section: { marginTop: 15 },
 
-  sectionTitle: { fontWeight: "700", fontSize: 16, marginBottom: 8 },
+  sectionTitle: { fontSize: 16, marginBottom: 8 },
 
   columnWrapper: { justifyContent: "space-between" },
 
   card: {
     width: (screenWidth - 48) / 2,
-    backgroundColor: "#fff",
     marginBottom: 16,
     borderRadius: 8,
     overflow: "hidden",
     elevation: 2,
   },
 
-  cardImage: { width: "100%", height: 120, resizeMode: "cover" },
+  cardImage: { width: "100%", height: 120, resizeMode: "stretch" },
 
   cardBody: { padding: 10 },
 
@@ -83,6 +82,20 @@ const styles = StyleSheet.create({
   link: {
     color: "#007AFF",
     fontSize: 16,
+  },
+  toggleContainer: {
+    width: 50,
+    height: 28,
+    borderRadius: 20,
+    justifyContent: "center",
+    position: "relative",
+  },
+  circle: {
+    position: "absolute",
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    top: 3,
   },
 });
 

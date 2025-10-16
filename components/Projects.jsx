@@ -1,12 +1,14 @@
 import { Image } from "expo-image";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, TouchableOpacity, View } from "react-native";
 import styles from "../assets/styles/style";
+import { useTheme } from "../utils/theme.js";
+import AppText from "./AppText";
 const Projects = () => {
   const Projects = [
     {
       id: 1,
-      title: "parent-teacher App",
-      cover: `https://picsum.photos/seed/behance1/600/400`,
+      title: "Parent-teacher App",
+      cover: require(`../assets/images/Screenshot1.jpg`),
       tools: ["React native", "firebase", "node.js", "mongoDb"],
       likes: Math.floor(Math.random() * 1200),
       views: Math.floor(Math.random() * 20000),
@@ -16,7 +18,7 @@ const Projects = () => {
     {
       id: 2,
       title: "Ryde",
-      cover: `https://picsum.photos/seed/behance2/600/400`,
+      cover: require(`../assets/images/Screenshot2.jpg`),
       tools: ["React native", "clerk", "node.js", "mongoDb"],
       likes: Math.floor(Math.random() * 1200),
       views: Math.floor(Math.random() * 20000),
@@ -25,7 +27,7 @@ const Projects = () => {
     {
       id: 3,
       title: "Shop'nGo",
-      cover: `https://picsum.photos/seed/behance3/600/400`,
+      cover: require(`../assets/images/Screenshot3.jpg`),
       tools: ["React native", "node.js", "mongoDb"],
       likes: Math.floor(Math.random() * 1200),
       views: Math.floor(Math.random() * 20000),
@@ -34,7 +36,7 @@ const Projects = () => {
     {
       id: 4,
       title: "Dua list",
-      cover: `https://picsum.photos/seed/behance4/600/400`,
+      cover: require(`../assets/images/Screenshot4.jpg`),
       tools: ["React native"],
       likes: Math.floor(Math.random() * 1200),
       views: Math.floor(Math.random() * 20000),
@@ -43,27 +45,42 @@ const Projects = () => {
     },
   ];
 
+  const { colors } = useTheme();
+
   return (
     <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Projects</Text>
+      <AppText
+        weight="Bold"
+        style={[styles.sectionTitle, { color: colors.text }]}
+      >
+        Projects
+      </AppText>
+
       <FlatList
         data={Projects}
         keyExtractor={(item) => item.id}
         numColumns={2}
         columnWrapperStyle={styles.columnWrapper}
+        showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.card} activeOpacity={0.8}>
-            <Image source={{ uri: item.cover }} style={styles.cardImage} />
+          <TouchableOpacity
+            style={[styles.card, { backgroundColor: colors.card }]}
+            activeOpacity={0.8}
+          >
+            <Image source={item.cover} style={styles.cardImage} />
             <View style={styles.cardBody}>
-              <Text numberOfLines={1} style={styles.cardTitle}>
+              <AppText
+                numberOfLines={1}
+                style={[styles.cardTitle, { color: colors.text }]}
+              >
                 {item.title}
-              </Text>
-              <Text numberOfLines={1} style={styles.cardTools}>
+              </AppText>
+              <AppText numberOfLines={1} style={styles.cardTools}>
                 {item.tools.join(" • ")}
-              </Text>
+              </AppText>
               <View style={styles.cardMeta}>
-                <Text style={styles.metaText}>❤ {item.likes}</Text>
-                <Text style={styles.metaText}>👁 {item.views}</Text>
+                <AppText style={styles.metaText}>❤ {item.likes}</AppText>
+                <AppText style={styles.metaText}>👁 {item.views}</AppText>
               </View>
             </View>
           </TouchableOpacity>
